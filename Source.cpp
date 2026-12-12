@@ -53,7 +53,10 @@ int main() {
 	print();
 	while (secondscount>0)
 	{
-			if (pos.X == win.X && pos.Y == win.Y) {
+			if (pos.X == klutch.X && pos.Y == klutch.Y) {
+				lock = false;
+			}
+			if (pos.X == win.X && pos.Y == win.Y && lock == false) {
 				winScreen();
 				return 0;
 			}
@@ -88,13 +91,10 @@ void reprintt()
 	int ulx = x - left;
 	int uly = y - up;
 
-	
-	
 	for (int i = 0; i <= up + down; i++)
 	{
 		int Y = uly + i; 
 
-		
 		COORD Pos1 = { (ulx * 2), (Y +7) };
 		SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), Pos1);
 
@@ -113,30 +113,22 @@ void reprintt()
 			{
 				std::cout << "\033[90m" << fogg << fogg;
 			}
+			if (klutch.Y == X && klutch.X == Y && lock == true)
+			{
+				std::cout << "\033[33m" << "%-";
+
+				continue;
+			}
 			else
 			{
-				
 				if (labirint[Y][X])
 				{
-			
-					
 					std::cout << "\033[0m" << nestena << nestena;
 				}
 				else
-				
-				
 				{
-
 					std::cout << "\033[90m" << stena << stena;
-			
 				}
-			}
-			
-			if (klutch.Y == X && klutch.X == Y)
-			{
-				std::cout << "\033[96m" << "%-";
-
-				continue;
 			}
 		}
 	}
@@ -144,9 +136,6 @@ void reprintt()
 }
 void print()
 {
-	
-	
-	
 	SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), cord_printer);
 
 	for (int i = 0;i < labirint.size();i++)
@@ -162,6 +151,12 @@ void print()
 			{
 				std::cout << "\033[90m" << fogg << fogg;
 			}
+			if (klutch.Y == k && klutch.X == i && lock == true)
+			{
+				std::cout << "\033[33m" << "%-";
+
+				continue;
+			}
 			else
 			{
 				if (labirint[i][k])
@@ -173,13 +168,6 @@ void print()
 				{
 					std::cout << "\033[90m" << stena << stena;
 				}
-			}
-			//////////////
-			if (klutch.Y == k && klutch.X == i)
-			{
-				std::cout << "\033[96m" << "%-";
-
-				continue;
 			}
 		}std::cout << "\n";
 	}

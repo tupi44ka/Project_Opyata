@@ -19,7 +19,6 @@ void print();
 void reprintt();
 
 int main() {
-	//system("mode con cols=200 lines=100");
 	SetConsoleCP(CP_UTF8);
 	SetConsoleOutputCP(CP_UTF8);
 	Sleep(200);
@@ -29,7 +28,7 @@ int main() {
 	}
 
 	std::cout << "\033[?25l"; std::cout << "\033[?1049h\033[?25l";
-	int timertime, gold = 5; //время таймера, количество собранных монет
+	int timertime; //время таймера, количество собранных монет
 	
 	invitation(sizeX, sizeY, timertime, fog, lock); //ну и ещё переменные для выбора
 	COORD win = { sizeX - 1, sizeY };//координата выигрышной клетки
@@ -44,10 +43,10 @@ int main() {
 	auto time = std::chrono::system_clock::now();
 	
 	SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), headpos);
-	std::cout << "       \033[90mTimer             Coins\033[0m" << std::flush;
+	std::cout << "       \033[90mTimer\033[0m" << std::flush;
 
 	int secondscount = timertime * 60;
-	timer(secondscount, gold);
+	timer(secondscount);
 	generation(labirint);
 	keyplayf(sizeX, sizeY, klutch);
 	print();
@@ -65,7 +64,7 @@ int main() {
 			if (time - pred >= std::chrono::seconds(1)) {
 				pred = time;
 				secondscount--;
-				timer(secondscount, gold);
+				timer(secondscount);
 			}
 			if (_kbhit()) {
 				char key = _getch();

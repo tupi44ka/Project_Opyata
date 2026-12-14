@@ -27,7 +27,6 @@ rules:
 		goto rules;
 	}
 	}
-
 	std::cout << "\033[4;90mСТАНДАРТНЫЕ НАСТРОЙКИ\n\033[0m" << std::endl;
 	std::cout << "Выберите размер поля:" << std::endl;
 	std::cout << "\033[32m[1]20x20\033[0m, \033[36m[2]30x50\033[0m, \033[33m[3]36x80\033[0m, \033[31m[4]40x100\033[0m" << std::endl;
@@ -134,7 +133,6 @@ vvod4:
 		goto vvod4;
 	}
 	}
-
 	std::cout << "\033[35mНачать игру?\033[0m" << std::endl;
 	std::cout << "\033[90m[Y]Да   [N]Нет\033[0m\n" << std::endl;
 	strt:
@@ -153,7 +151,6 @@ vvod4:
 		goto strt;
 	}
 	}
-
 	system("cls");
 	return 0;
 }

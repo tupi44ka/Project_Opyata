@@ -3,7 +3,7 @@
 #include <thread>
 #include <chrono>
 #include "Header.h"
-int timer(int& T, int& gold) {
+int timer(int& T) {
 	if (T > 30)
 	{
 		std::cout << "\033[0m";
@@ -109,23 +109,20 @@ int timer(int& T, int& gold) {
 
 
 
-	char* NowTime[8];
-	NowTime[2] = divide; NowTime[5] = null;
+	char* NowTime[5];
+	NowTime[2] = divide;
 
-	NowTime[0] = numbers[tenMin]; NowTime[1] = numbers[Min]; NowTime[3] = numbers[tenSec]; NowTime[4] = numbers[Sec]; NowTime[6] = numbers[gold / 10]; NowTime[7] = numbers[gold % 10];
+	NowTime[0] = numbers[tenMin]; NowTime[1] = numbers[Min]; NowTime[3] = numbers[tenSec]; NowTime[4] = numbers[Sec];
 	SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), cord);
 
 	for (int j = 0; j < 5; j++) {
-		for (int i = 0; i < 8; i++) {
+		for (int i = 0; i < 5; i++) {
 			for (int k = 0; k < 3; k++) {
-				std::cout << NowTime[i][j * 3 + k]; //<< std::flush;
+				std::cout << NowTime[i][j * 3 + k];
 			}
 			std::cout << " ";
 		}
 		std::cout << "\n";
 	}
-
-
-
 	return 0;
 }

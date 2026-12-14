@@ -2,7 +2,7 @@
 #include <vector>
 #include <Windows.h>
 
-int timer(int& c, int& g);
+int timer(int& c);
 int invitation(int& sizeY, int& sizeX, int& time, bool& fog, bool& lock);
 void generation(std::vector<std::vector<bool>>& l);
 void move1(COORD& pos, char& hod, std::vector<std::vector<bool>>& lab);

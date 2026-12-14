@@ -2,7 +2,7 @@
 #include <Windows.h>
 #include <conio.h>
 #include "Header.h"
-//нужно добавить красок
+
 int helper() {
 	system("cls");
 

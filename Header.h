@@ -10,4 +10,4 @@ int pause();
 int helper();
 void loseScreen();
 void winScreen();
-void keyplayf(int& f, int& o, COORD& k);
+void keyplayf(std::vector<std::vector<bool>>& l, COORD& k);

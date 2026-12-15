@@ -31,7 +31,7 @@ int main() {
 	int timertime; //время таймера, количество собранных монет
 	
 	invitation(sizeX, sizeY, timertime, fog, lock); //ну и ещё переменные для выбора
-	COORD win = { sizeX - 1, sizeY };//координата выигрышной клетки
+	
 
 	labirint.resize(sizeX);
 	for (int i = 0;i < sizeX;i++)
@@ -48,7 +48,10 @@ int main() {
 	int secondscount = timertime * 60;
 	timer(secondscount);
 	generation(labirint);
-	keyplayf(sizeX, sizeY, klutch);
+	sizeX = labirint.size();
+	sizeY = labirint.front().size();
+	COORD win = { sizeX - 2, sizeY - 1 };//координата выигрышной клетки
+	keyplayf(labirint, klutch);
 	print();
 	while (secondscount>0)
 	{
@@ -111,8 +114,9 @@ void reprintt()
 			if (abs(X - x) + abs(Y -y) > 4 && fog)
 			{
 				std::cout << "\033[90m" << fogg << fogg;
+				continue;
 			}
-			if (klutch.Y == X && klutch.X == Y && lock == true)
+			else if (klutch.Y == X && klutch.X == Y && lock == true)
 			{
 				std::cout << "\033[33m" << "%-";
 
@@ -150,7 +154,7 @@ void print()
 			{
 				std::cout << "\033[90m" << fogg << fogg;
 			}
-			if (klutch.Y == k && klutch.X == i && lock == true)
+			else if (klutch.Y == k && klutch.X == i && lock == true)
 			{
 				std::cout << "\033[33m" << "%-";
 

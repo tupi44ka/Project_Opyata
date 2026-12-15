@@ -2,8 +2,41 @@
 #include <Windows.h>
 #include <conio.h>
 #include <cstdlib>
+#include <utility>
 #include "Header.h"
 
+std::pair <int,int> mmax() {
+    HANDLE cons = GetStdHandle(STD_OUTPUT_HANDLE);
+
+    COORD maxsize = GetLargestConsoleWindowSize(cons);
+
+    if (maxsize.X > 0 && maxsize.Y > 0) {
+        SetConsoleScreenBufferSize(cons, maxsize);
+
+
+        SMALL_RECT r = {
+            0,
+            0,
+            static_cast<SHORT>(maxsize.X - 1),
+            static_cast<SHORT>(maxsize.Y - 1)
+        };
+        SetConsoleWindowInfo(cons, TRUE, &r);
+    }
+
+    CONSOLE_SCREEN_BUFFER_INFO si;
+    if (GetConsoleScreenBufferInfo(cons, &si)) {
+        int c = si.srWindow.Right - si.srWindow.Left + 1;
+        int r = si.srWindow.Bottom - si.srWindow.Top + 1;
+      
+	   return {r,c};
+    }
+	else
+	{
+		return{ 25,25 };
+	}
+
+   
+}
 int invitation(int& sizeY, int& sizeX, int& time, bool& fog, bool& lock) {
 	int klavisha;
 start:
@@ -29,35 +62,42 @@ rules:
 	}
 	std::cout << "\033[4;90mСТАНДАРТНЫЕ НАСТРОЙКИ\n\033[0m" << std::endl;
 	std::cout << "Выберите размер поля:" << std::endl;
-	std::cout << "\033[32m[1]20x20\033[0m, \033[36m[2]30x50\033[0m, \033[33m[3]36x80\033[0m, \033[31m[4]40x100\033[0m" << std::endl;
+	std::cout << "\033[32m[1]25x25\033[0m, \033[36m[2]30x50\033[0m, \033[33m[3]36x80\033[0m, \033[31m[4]МАКСИМУМ\033[0m" << std::endl;
 vvod1:
 	klavisha = _getch();
 	switch (klavisha)
 	{
 	case '1': {
-		sizeY = 20; sizeX = 20;
-		std::cout << "\033[90mВыбран размер:" << sizeY << 'x' << sizeX << "\n\033[0m" << std::endl;
+		sizeY = 25; sizeX = 25;
 		break;
 	}
 	case '2': {
 		sizeY = 30; sizeX = 50;
-		std::cout << "\033[90mВыбран размер:" << sizeY << 'x' << sizeX << "\n\033[0m" << std::endl;
 		break;
 	}
 	case '3': {
 		sizeY = 36; sizeX = 80;
-		std::cout << "\033[90mВыбран размер:" << sizeY << 'x' << sizeX << "\n\033[0m" << std::endl;
 		break;
 	}
 	case '4': {
-		sizeY = 40; sizeX = 100;
-		std::cout << "\033[90mВыбран размер:" << sizeY << 'x' << sizeX << "\n\033[0m" << std::endl;
+		sizeY = INT_MAX; sizeX =INT_MAX;
+		
 		break;
 	}
 	default: {
 		goto vvod1;
 	}
 	}
+
+	std::pair<int, int> maxxz = mmax();
+	maxxz.first -= 10;
+	maxxz.second /= 2;
+	maxxz.second -= 5;
+	sizeY = min(sizeY, maxxz.first);
+	sizeX = min(sizeX, maxxz.second);
+
+
+	std::cout << "\033[90mВыбран размер:" << sizeY << 'x' << sizeX << "\n\033[0m" << std::endl;
 
 	std::cout << "Выберите время таймера:" << std::endl;
 	std::cout << "\033[31m[1]1 минута\033[0m, \033[33m[2]3 минуты\033[0m, \033[36m[3]5 минут\033[0m, \033[32m[4]10 минут\033[0m" << std::endl;

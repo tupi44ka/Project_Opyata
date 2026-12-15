@@ -3,14 +3,17 @@
 #include <Windows.h>
 #include "Header.h"
 
-void keyplayf(int& sizeX, int& sizeY, COORD& klutch) {
-	int wid = sizeX;
-	int heig = sizeY;
-	std::random_device rd;
-	std::mt19937 gen(rd());
-	std::uniform_int_distribution<> distX(1, wid - 1);
-	std::uniform_int_distribution<> distY(1, heig - 1);
-	int x = distX(gen);
-	int y = distY(gen);
-	klutch = { (short)x,(short)y };
+void keyplayf(std::vector<std::vector<bool>>& l, COORD& klutch) {
+	std::mt19937 gen(std::random_device{}());   
+
+	std::uniform_int_distribution<int> distRow(1, (int)l.size() - 2);
+	std::uniform_int_distribution<int> distCol(1, (int)l.front().size() - 2);
+
+	int x, y;
+	do {
+		x = distRow(gen);   
+		y = distCol(gen);
+	} while (!l[x][y] || (x == 1 && y == 1));  
+
+	klutch = { (short)x, (short)y };
 }

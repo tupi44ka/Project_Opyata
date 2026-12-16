@@ -60,6 +60,7 @@ int main() {
 			}
 			if (pos.X == win.X && pos.Y == win.Y && lock == false) {
 				winScreen();
+				Sleep(1000);
 				return 0;
 			}
 
@@ -93,7 +94,7 @@ int main() {
 	
 	SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), { 21, 2});
 	std::cout << "Нажмите клавишу для продолжения" << std::endl;
-
+	Sleep(1000);
 	while (_kbhit()) _getch(); 
 	_getch();
 

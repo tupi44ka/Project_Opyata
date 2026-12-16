@@ -11,3 +11,4 @@ int helper();
 void loseScreen();
 void winScreen();
 void keyplayf(std::vector<std::vector<bool>>& l, COORD& k);
+std::vector<std::pair< int, int>> bfs(std::vector<std::vector<bool>>& labirint);

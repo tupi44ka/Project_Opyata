@@ -78,6 +78,26 @@ int main() {
 		}
 		Sleep(10);
 	}
+
+	fog = false;
+	print();
+	std::vector<std::pair<int, int>> way = bfs(labirint);
+
+	for (auto cell : way)
+	{
+		SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), { (short)(cell.second * 2), (short)(cell.first + 7) });
+		std::cout << "\033[95m##";
+	}
+	std::cout << "\033[0m";
+
+	
+	SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), { 21, 2});
+	std::cout << "POSOSI" << std::endl;
+
+	while (_kbhit()) _getch(); 
+	_getch();
+
+	
 	loseScreen();
 }
 

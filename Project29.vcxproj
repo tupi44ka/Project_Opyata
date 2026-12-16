@@ -141,6 +141,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="bfs.cpp" />
     <ClCompile Include="Generation.cpp" />
     <ClCompile Include="Invite.cpp" />
     <ClCompile Include="move.cpp" />

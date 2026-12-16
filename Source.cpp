@@ -92,7 +92,7 @@ int main() {
 
 	
 	SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), { 21, 2});
-	std::cout << "POSOSI" << std::endl;
+	std::cout << "Нажмите клавишу для продолжения" << std::endl;
 
 	while (_kbhit()) _getch(); 
 	_getch();

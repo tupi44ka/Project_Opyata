@@ -3,8 +3,19 @@
 #include <thread>
 #include <chrono>
 #include "Header.h"
-
 int timer(int& T) {
+	if (T > 30)
+	{
+		std::cout << "\033[0m";
+	}
+	else if (T > 15)
+	{
+		std::cout << "\033[33m";
+	}
+	else
+	{
+		std::cout << "\033[31m";
+	}
 	const COORD cord = { 0, 0 }; //позиция с которой рисуются цифры
 
 	char num0[15] = {
@@ -84,11 +95,20 @@ int timer(int& T) {
 		' ', '#', ' ',
 		' ', ' ', ' '
 	};
+	char null[15] = {
+		' ', ' ', ' ',
+		' ', ' ', ' ',
+		' ', ' ', ' ',
+		' ', ' ', ' ',
+		' ', ' ', ' '
+	};
 	char* numbers[10] = { num0,num1,num2,num3,num4,num5,num6,num7,num8,num9 };
+	int minutes = T / 60, seconds = T % 60;
+	int tenMin = minutes / 10, Min = minutes % 10;
+	int tenSec = seconds / 10, Sec = seconds % 10;
 
-	static int Min = 0, Sec = 0, tenMin = 0, tenSec = 0;;
 
-	int time = 0;
+
 	char* NowTime[5];
 	NowTime[2] = divide;
 
@@ -98,19 +118,11 @@ int timer(int& T) {
 	for (int j = 0; j < 5; j++) {
 		for (int i = 0; i < 5; i++) {
 			for (int k = 0; k < 3; k++) {
-				std::cout << NowTime[i][j * 3 + k] << std::flush;
+				std::cout << NowTime[i][j * 3 + k];
 			}
 			std::cout << " ";
 		}
 		std::cout << "\n";
 	}
-
-	Sec++;
-	if (Sec == 10) { Sec = 0; tenSec++; }
-	if (tenSec == 6) { tenSec = 0; Min++; }
-	if (Min == 10) { Min = 0; tenMin++; }
-	
-	time++;
-	
 	return 0;
 }
